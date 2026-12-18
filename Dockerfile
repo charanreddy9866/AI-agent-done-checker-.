@@ -1,5 +1,5 @@
 # Builds the site and the API into one image, so that everything runs on one address.
-FROM node:24-slim AS site
+FROM node:25-slim AS site
 WORKDIR /site
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
