@@ -9,6 +9,14 @@ updates:
     groups:
       minor:
         update-types: [minor, patch]
+    ignore:
+      # eslint-config-next does not support these majors yet.
+      - { dependency-name: typescript, update-types: ["version-update:semver-major"] }
+      - { dependency-name: eslint, update-types: ["version-update:semver-major"] }
   - package-ecosystem: docker
     directory: /
     schedule: { interval: monthly }
+    ignore:
+      # New language versions are a decision, not a routine update.
+      - { dependency-name: python, update-types: ["version-update:semver-major", "version-update:semver-minor"] }
+      - { dependency-name: node, update-types: ["version-update:semver-major"] }

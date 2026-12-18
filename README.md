@@ -2,6 +2,8 @@
 
 An AI agent that says "done" may not be done. This app compares the agent's answer with evidence, such as test output, code, diffs and live URLs, and reports what is proven and what is not.
 
+**Live:** <https://done-checker.onrender.com> (a free server, so the first request after a pause takes longer)
+
 ![A report for an agent that claimed completion while a test failed](docs/report.png)
 
 ## What it does
