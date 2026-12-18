@@ -22,7 +22,9 @@ Config = Annotated[Settings, Depends(get_settings)]
 def client_ip(request: Request, settings: Settings) -> str:
     """Trusts X-Forwarded-For only as far as the configured number of proxies, counted from the right."""
     if settings.trusted_proxy_hops:
-        forwarded = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+        # A proxy may add its own header instead of extending the visitor's, so read all of them.
+        header = ",".join(request.headers.getlist("x-forwarded-for"))
+        forwarded = [p.strip() for p in header.split(",") if p.strip()]
         if len(forwarded) >= settings.trusted_proxy_hops:
             try:
                 return str(ipaddress.ip_address(forwarded[-settings.trusted_proxy_hops]))

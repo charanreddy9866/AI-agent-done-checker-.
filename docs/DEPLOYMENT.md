@@ -23,7 +23,9 @@ Use `/health` to check the process and `/health/ready` to also check the databas
 
 ## Client addresses
 
-Behind a proxy, every visitor seems to have the same address until `TRUSTED_PROXY_HOPS` is right. Set it to 1, sign in, and look at the address in the audit log on the **Admin** page. If it is not your public address, try the next number. Do not set it higher than the real number of proxies, because visitors could then fake their address.
+Behind a proxy, all visitors share one address, and so one limit for sign-ins, until `TRUSTED_PROXY_HOPS` is right. `render.yaml` sets it for Render.
+
+For another host, open the site in a browser and find that request in the server log. Its `forwarded` field is the number of addresses that the proxies added. Use that number. A higher one would let visitors fake their address.
 
 ## After a deployment
 

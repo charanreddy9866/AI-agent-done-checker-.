@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 from .engine.text import redact
 
-_FIELDS = ("request_id", "method", "path", "status", "ms")
+_FIELDS = ("request_id", "method", "path", "status", "ms", "forwarded")
 
 
 class JsonFormatter(logging.Formatter):

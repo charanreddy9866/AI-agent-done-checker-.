@@ -73,6 +73,7 @@ class RequestContext:
             return
         request_id = uuid.uuid4().hex
         started = time.perf_counter()
+        forwarded = ",".join(Headers(scope=scope).getlist("x-forwarded-for"))
         status = 500
 
         async def with_headers(message: Message) -> None:
@@ -102,6 +103,8 @@ class RequestContext:
                     "method": scope["method"],
                     "path": scope["path"],
                     "status": status,
+                    # Only the number of addresses. It shows the right value for TRUSTED_PROXY_HOPS.
+                    "forwarded": sum(bool(part.strip()) for part in forwarded.split(",")),
                     "ms": round((time.perf_counter() - started) * 1000),
                 },
             )

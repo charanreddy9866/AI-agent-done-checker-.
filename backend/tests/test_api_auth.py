@@ -171,3 +171,6 @@ def test_forwarded_addresses_are_trusted_only_when_configured(api: Api, settings
     settings(trusted_proxy_hops=1)  # type: ignore[operator]
     api.call("POST", "/tasks", 201, headers=spoof, json={"title": "T", "description": "D"})
     assert admin.call("GET", "/admin/audit")[0]["ip"] == "5.5.5.5"
+    twice = [("X-Forwarded-For", "6.6.6.6"), ("X-Forwarded-For", "4.4.4.4"), *api.http.headers.items()]
+    api.call("POST", "/tasks", 201, headers=twice, json={"title": "T", "description": "D"})
+    assert admin.call("GET", "/admin/audit")[0]["ip"] == "4.4.4.4"

@@ -33,6 +33,16 @@ def test_security_headers() -> None:
     assert re.fullmatch(r"[0-9a-f]{32}", headers["x-request-id"])
 
 
+def test_the_access_log_counts_forwarded_addresses_without_storing_them(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    with caplog.at_level(logging.INFO, logger="app.access"):
+        TestClient(app).get("/health", headers={"X-Forwarded-For": "6.6.6.6, 5.5.5.5"})
+    line = JsonFormatter().format(caplog.records[-1])
+    assert json.loads(line)["forwarded"] == 2
+    assert "5.5.5.5" not in line
+
+
 def test_other_origins_get_no_cors_access() -> None:
     response = TestClient(app).get("/health", headers={"Origin": "https://evil.example"})
     assert "access-control-allow-origin" not in response.headers
