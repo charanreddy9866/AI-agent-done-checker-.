@@ -1,0 +1,13 @@
+**/node_modules
+**/.next
+**/out
+**/.venv
+**/__pycache__
+**/*.db
+**/.env
+**/.env.*
+.git
+.uvtool
+backend/tests
+frontend/tests
+frontend/e2e
