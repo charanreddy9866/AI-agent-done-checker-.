@@ -21,3 +21,6 @@ services:
         sync: false
       - key: BOOTSTRAP_ADMIN_PASSWORD
         generateValue: true
+      # Measured on Render: three proxies add an address to each request. See docs/DEPLOYMENT.md.
+      - key: TRUSTED_PROXY_HOPS
+        value: "3"
